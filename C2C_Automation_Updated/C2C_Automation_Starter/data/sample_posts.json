@@ -1,0 +1,34 @@
+[
+  {
+    "author": "Alex Morgan",
+    "text": "Java Developer C2C opportunity in Dallas, TX. W2 and C2C candidates considered. Contact alex.morgan@example.com",
+    "role": "Java Developer",
+    "location": "Dallas, TX, USA",
+    "posted_at": "2026-12-10T06:00:00+00:00",
+    "post_url": "https://example.com/sample-post-1"
+  },
+  {
+    "author": "Taylor Reed",
+    "text": "Hotlist: Java Developer consultants available for C2C roles in New York. Email taylor.reed@example.com",
+    "role": "Java Developer",
+    "location": "New York, NY, USA",
+    "posted_at": "2026-12-10T07:30:00+00:00",
+    "post_url": "https://example.com/sample-post-2"
+  },
+  {
+    "author": "Jordan Lee",
+    "text": "Full-Time Python Developer role in London. Contact jordan@example.co.uk",
+    "role": "Python Developer",
+    "location": "London, UK",
+    "posted_at": "2026-12-10T05:00:00+00:00",
+    "post_url": "https://example.com/sample-post-3"
+  },
+  {
+    "author": "Casey Patel",
+    "text": "Sales opening for a Java Developer. Bench candidates welcome. Contact casey@example.com",
+    "role": "Java Developer",
+    "location": "Remote",
+    "posted_at": "2026-12-08T05:00:00+00:00",
+    "post_url": "https://example.com/sample-post-4"
+  }
+]
