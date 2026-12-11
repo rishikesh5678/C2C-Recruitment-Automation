@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>C2C Recruitment Analytics</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #0b1020;
+    color: #e5e7eb;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+.subtitle, .muted {
+    color: #9ca3af;
+}
+
+.header button {
+    padding: 11px 18px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.stat-card, .panel {
+    background: #151d31;
+    border: 1px solid #26334d;
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.stat-label {
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+.stat-value {
+    font-size: 34px;
+    font-weight: bold;
+    margin-top: 13px;
+}
+
+.blue { color: #60a5fa; }
+.green { color: #34d399; }
+.purple { color: #c084fc; }
+.orange { color: #fbbf24; }
+.red { color: #f87171; }
+
+.panel {
+    margin-top: 23px;
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.bar-item {
+    margin-bottom: 20px;
+}
+
+.bar-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.bar-track {
+    height: 10px;
+    background: #273449;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: #60a5fa;
+    border-radius: 20px;
+}
+
+.rate {
+    font-size: 40px;
+    font-weight: bold;
+    color: #34d399;
+}
+
+.search {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px;
+    background: #0b1020;
+    color: white;
+    border: 1px solid #35445f;
+    border-radius: 8px;
+    margin-bottom: 17px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #26334d;
+    font-size: 13px;
+}
+
+th {
+    color: #93c5fd;
+    background: #10182a;
+}
+
+tr:hover {
+    background: #1b2942;
+}
+
+.pill {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.green-pill {
+    background: #064e3b;
+    color: #6ee7b7;
+}
+
+.gray-pill {
+    background: #374151;
+    color: #d1d5db;
+}
+
+.empty {
+    text-align: center;
+    color: #9ca3af;
+    padding: 30px;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width: 600px) {
+    body { padding: 16px; }
+    .header h1 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>C2C Recruitment Analytics</h1>
+            <div class="subtitle">
+                Recruitment, recruiter qualification and outreach overview
+            </div>
+        </div>
+
+        <button onclick="window.location.reload()">
+            Refresh Page
+        </button>
+    </div>
+
+    <div class="grid">
+        
+        <div class="stat-card">
+            <div class="stat-label">Posts Collected</div>
+            <div class="stat-value blue">1</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Relevant Recruiters</div>
+            <div class="stat-value green">1</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Emails Sent</div>
+            <div class="stat-value blue">0</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Email Previews</div>
+            <div class="stat-value purple">0</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Pending Emails</div>
+            <div class="stat-value orange">0</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Failed Emails</div>
+            <div class="stat-value red">0</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Follow-ups Completed</div>
+            <div class="stat-value purple">0</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-label">Replies Received</div>
+            <div class="stat-value green">0</div>
+        </div>
+        
+    </div>
+
+    <div class="chart-grid">
+        <div class="panel">
+            <h2>Recruiter Qualification</h2>
+            
+    <div class="bar-item">
+        <div class="bar-heading">
+            <span>Relevant</span>
+            <strong>1</strong>
+        </div>
+        <div class="bar-track">
+            <div class="bar-fill" style="width:100.00%"></div>
+        </div>
+    </div>
+    
+    <div class="bar-item">
+        <div class="bar-heading">
+            <span>Other posts</span>
+            <strong>0</strong>
+        </div>
+        <div class="bar-track">
+            <div class="bar-fill" style="width:0.00%"></div>
+        </div>
+    </div>
+    
+        </div>
+
+        <div class="panel">
+            <h2>Outreach Status</h2>
+            
+    <div class="bar-item">
+        <div class="bar-heading">
+            <span>Sent</span>
+            <strong>0</strong>
+        </div>
+        <div class="bar-track">
+            <div class="bar-fill" style="width:0.00%"></div>
+        </div>
+    </div>
+    
+    <div class="bar-item">
+        <div class="bar-heading">
+            <span>Pending</span>
+            <strong>0</strong>
+        </div>
+        <div class="bar-track">
+            <div class="bar-fill" style="width:0.00%"></div>
+        </div>
+    </div>
+    
+    <div class="bar-item">
+        <div class="bar-heading">
+            <span>Failed</span>
+            <strong>0</strong>
+        </div>
+        <div class="bar-track">
+            <div class="bar-fill" style="width:0.00%"></div>
+        </div>
+    </div>
+    
+    <div class="bar-item">
+        <div class="bar-heading">
+            <span>Preview only</span>
+            <strong>0</strong>
+        </div>
+        <div class="bar-track">
+            <div class="bar-fill" style="width:0.00%"></div>
+        </div>
+    </div>
+    
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Outreach Reply Rate</h2>
+        <div class="rate">0.00%</div>
+        <p class="muted">
+            Replies received divided by successfully sent emails.
+            Preview-only emails are excluded.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h2>Recruiter Records</h2>
+
+        <input
+            type="text"
+            class="search"
+            id="searchInput"
+            placeholder="Search name, email, role or location..."
+            onkeyup="filterTable()"
+        >
+
+        <div class="table-wrap">
+            <table id="recruiterTable">
+                <thead>
+                    <tr>
+                        <th>Recruiter</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Location</th>
+                        <th>Post Date</th>
+                        <th>Qualification</th>
+                        <th>Outreach Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    
+        <tr>
+            <td>Ritesh Kumar</td>
+            <td>ritesh.kumar@envisiontechsol.com</td>
+            <td>Java Backend Developer</td>
+            <td>Dallas, TX, USA</td>
+            <td>2026-12-10T21:00:00+05:30</td>
+            <td><span class="pill green-pill">Relevant</span></td>
+            <td>Not contacted</td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>System Information</h2>
+        <p>Recruiter CSV records: 1</p>
+        <p>Email history records: 0</p>
+        <p>Source files: All CSV source files found</p>
+        <p class="muted">
+            To update the dashboard with new CSV data, run
+            <strong>python analytics_dashboard.py</strong> again.
+        </p>
+    </div>
+
+    <div class="footer">
+        Generated on 11 Dec 2026, 12:55 PM<br>
+        C2C Recruitment Automation System
+    </div>
+
+</div>
+
+<script>
+function filterTable() {
+    const input = document.getElementById("searchInput");
+    const filter = input.value.toLowerCase();
+    const rows = document.querySelectorAll(
+        "#recruiterTable tbody tr"
+    );
+
+    rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
